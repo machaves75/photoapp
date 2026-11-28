@@ -5,8 +5,7 @@
   "main": "index.js",
   "scripts": {
 	"build": "esbuild server.js --bundle --platform=node --outfile=dist/server.js",     
-	"test": "node --test test/",   
-	"start": "node dist/server.js",    
+	"test": "node --test test/",	
     "dev": "nodemon server.js"
   },
   "keywords": [],
