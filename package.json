@@ -1,0 +1,25 @@
+{
+  "name": "photo-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+	"build": "esbuild server.js --bundle --platform=node --outfile=dist/server.js",     
+	"test": "node --test test/",   
+	"start": "node dist/server.js",    
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "sortablejs": "^1.15.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.1.7"
+  }
+}
