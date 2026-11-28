@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000" />
+  <title>Visualizar — PhotoApp</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="db.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body class="viewer-body">
+  <header class="viewer-topbar">
+    <a href="index.html" class="icon-btn" aria-label="Voltar">←</a>
+    <span id="counter" class="counter">–/–</span>
+    <span id="meta" class="viewer-meta"></span>
+  </header>
+
+  <main class="viewer-stage" id="stage">
+    <img id="viewerImg" alt="Foto" draggable="false" />
+    <div class="zoom-hint" id="zoomHint">Toque duas vezes ou use pinça para zoom</div>
+  </main>
+
+  <nav class="viewer-nav">
+    <button id="btnPrev" class="nav-btn" aria-label="Anterior">‹</button>
+    <button id="btnZoomReset" class="nav-btn small" aria-label="Resetar zoom">⤢</button>
+    <button id="btnNext" class="nav-btn" aria-label="Próxima">›</button>
+  </nav>
+</body>
+</html>

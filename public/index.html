@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>📸 PhotoApp</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" defer></script>
+  <script src="db.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>📸 PhotoApp</h1>
+    <p class="hint" id="persistHint"></p>
+  </header>
+
+  <main>
+    <!-- Câmera -->
+    <section class="card">
+      <div class="camera-wrap" id="camWrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="cam-overlay" aria-hidden="true"></div>
+        <button id="btnShutter" class="shutter" disabled aria-label="Tirar foto">
+          <span></span>
+        </button>
+        <button id="btnSwitchCam" class="cam-switch" title="Trocar câmera">🔄</button>
+      </div>
+      <div class="row cam-controls">
+        <button id="btnStartCam" class="btn primary">Ligar câmera</button>
+        <button id="btnStopCam" class="btn danger" disabled>Parar</button>
+      </div>
+      <p id="camStatus" class="status"></p>
+    </section>
+
+    <!-- Filtros + Backup -->
+    <section class="card">
+      <h2>Filtros e Backup</h2>
+      <div class="row">
+        <label>De <input type="date" id="filterFrom" /></label>
+        <label>Até <input type="date" id="filterTo" /></label>
+        <button id="btnClearFilter" class="btn">Limpar</button>
+      </div>
+      <div class="row">
+        <button id="btnExport" class="btn primary">⬇️ Exportar (.json)</button>
+        <label class="btn file-btn">⬆️ Importar
+          <input type="file" id="importFile" accept="application/json" hidden />
+        </label>
+        <button id="btnServerBackup" class="btn">☁️ Enviar ao servidor</button>
+        <button id="btnClearAll" class="btn danger">🗑️ Apagar tudo</button>
+      </div>
+      <p id="stats" class="status"></p>
+    </section>
+
+    <!-- Galeria -->
+    <section class="card">
+      <h2>Galeria <small class="muted">(arraste para ordenar • toque para abrir)</small></h2>
+      <div id="gallery" class="gallery"></div>
+      <p id="emptyMsg" class="status">Nenhuma foto ainda. Tire a primeira! 🚀</p>
+    </section>
+  </main>
+</body>
+</html>
